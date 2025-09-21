@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Fire Tournament Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;700&family=Rajdhani:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles to supplement Tailwind */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: #0d1117;
+            color: #c9d1d9;
+        }
+        section[id] {
+            scroll-margin-top: 80px; /* Adjust this value to offset for the fixed header */
+        }
+        .font-teko {
+            font-family: 'Teko', sans-serif;
+        }
+        .bg-hero {
+            background-image: linear-gradient(rgba(13, 17, 23, 0.85), rgba(13, 17, 23, 0.95)), url('https://placehold.co/1920x1080/0d1117/1c2430?text=Battle+Arena');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .card {
+            background-color: rgba(31, 41, 55, 0.5); /* Semi-transparent dark gray */
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            border-color: rgba(255, 165, 0, 0.6);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+        .btn-primary {
+            background-image: linear-gradient(to right, #f97316, #ea580c);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px 0 rgba(251, 146, 60, 0.4);
+        }
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px 0 rgba(251, 146, 60, 0.5);
+        }
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .text-glow {
+            text-shadow: 0 0 8px rgba(251, 146, 60, 0.8);
+        }
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #f97316, transparent);
+            margin: 4rem auto;
+            width: 80%;
+        }
+        /* Animation for elements on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.6s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-hero">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black bg-opacity-50 backdrop-filter backdrop-blur-lg border-b border-gray-800">
+        <div class="container mx-auto flex justify-between items-center p-4 text-white">
+            <h1 class="text-3xl font-teko font-bold text-orange-500 text-glow">FFM TOURNAMENTS</h1>
+            <nav class="hidden md:flex space-x-6 text-lg">
+                <a href="#home" class="hover:text-orange-500 transition duration-300">Home</a>
+                <a href="#rules" class="hover:text-orange-500 transition duration-300">Rules</a>
+                <a href="#connect" class="hover:text-orange-500 transition duration-300">Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex items-center justify-center text-center text-white pt-20">
+            <div class="container mx-auto px-4">
+                <h2 class="text-7xl md:text-9xl font-teko font-bold uppercase tracking-widest text-glow reveal">The Arena Awaits: Season 1</h2>
+                <p class="text-xl md:text-2xl mt-4 mb-8 max-w-3xl mx-auto reveal" style="transition-delay: 200ms;">The ultimate challenge is here! Gather your squad, sharpen your skills, and prepare for battle. Register now to compete for glory and prizes in the inaugural FFM Tournament.</p>
+                 <a href="#connect" class="btn-primary inline-block font-teko text-3xl px-12 py-3 rounded-md reveal" style="transition-delay: 400ms;">Register Your Squad</a>
+            </div>
+        </section>
+
+        <div class="container mx-auto px-4 py-16">
+
+            <!-- Rules & Regulations Section -->
+            <section id="rules" class="reveal">
+                <h2 class="text-5xl font-teko text-center mb-10 text-orange-500 uppercase tracking-wider text-glow">Tournament Rules</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Rule Card 1 -->
+                    <div class="card p-6 rounded-lg">
+                        <h3 class="font-teko text-3xl text-orange-400 mb-3">Scoring System</h3>
+                        <p>The first squad to win 4 rounds wins the match.</p>
+                        <p class="mt-2"><strong class="font-bold text-white">Match Win (Booyah):</strong> 10 Points</p>
+                        <p><strong class="font-bold text-white">Per Kill:</strong> 1 Point</p>
+                        <p class="mt-2 text-sm text-gray-400">Total score is calculated from Match Wins and Kills across all games.</p>
+                    </div>
+                    <!-- Rule Card 2 -->
+                    <div class="card p-6 rounded-lg">
+                        <h3 class="font-teko text-3xl text-orange-400 mb-3">Gameplay Rules</h3>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li>Squad (4-player) Clash Squad mode.</li>
+                            <li>All matches will be played on Bermuda map.</li>
+                            <li>Emulators are strictly forbidden.</li>
+                            <li>Only registered players can participate.</li>
+                            <li>Breaking of Gloo Walls leads to disqualification.</li>
+                        </ul>
+                    </div>
+                    <!-- Rule Card 3 -->
+                    <div class="card p-6 rounded-lg">
+                        <h3 class="font-teko text-3xl text-orange-400 mb-3">Fair Play</h3>
+                        <p>Any use of third-party apps, hacks, cheats, or exploitation of bugs will result in immediate disqualification of the entire squad and a permanent ban from future tournaments.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <div class="section-divider reveal"></div>
+
+            <!-- Connect Section -->
+            <section id="connect" class="reveal text-center">
+                <h2 class="text-5xl font-teko text-center mb-10 text-orange-500 uppercase tracking-wider text-glow">Register & Connect</h2>
+                <p class="text-xl max-w-2xl mx-auto mb-10">The battle for Season 1 begins soon! Register your team using the form below and follow our Instagram for all updates, schedules, and match highlights.</p>
+                <div class="flex flex-col md:flex-row justify-center items-stretch gap-8">
+                    <!-- Google Forms Card -->
+                    <a href="https://forms.gle/SQvE4CtFKqRnafth6" target="_blank" class="card w-full md:w-auto md:flex-1 p-8 rounded-lg text-center flex flex-col items-center justify-center hover:bg-orange-900/30">
+                        <svg class="w-16 h-16 mb-4 text-orange-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C6.095 4.01 5.25 4.973 5.25 6.108V18.75c0 1.242.828 2.25 2.003 2.25H18A2.25 2.25 0 0020.25 18.75V8.25A2.25 2.25 0 0018 6H9.75A2.25 2.25 0 017.5 3.75c0-.621.504-1.125 1.125-1.125z" />
+                        </svg>
+                        <h3 class="font-teko text-3xl text-white mb-2">Register For Season 1</h3>
+                        <p class="text-gray-400">Click here to register your squad for the upcoming tournament!</p>
+                    </a>
+                    <!-- Instagram Card -->
+                     <a href="https://www.instagram.com/ffm_tournaments2025" target="_blank" class="card w-full md:w-auto md:flex-1 p-8 rounded-lg text-center flex flex-col items-center justify-center hover:bg-orange-900/30">
+                        <svg class="w-16 h-16 mb-4 text-orange-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                        <h3 class="font-teko text-3xl text-white mb-2">Follow on Instagram</h3>
+                        <p class="text-gray-400">See highlights, winner interviews, and behind-the-scenes action on our Insta page.</p>
+                    </a>
+                </div>
+            </section>
+
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-black bg-opacity-70 border-t border-gray-800 mt-16">
+        <div class="container mx-auto text-center p-8">
+            <h3 class="text-3xl font-teko text-white">Follow The Action</h3>
+            <p class="mb-4">Stay updated with match schedules, highlights, and announcements.</p>
+            <div class="flex justify-center space-x-6 mb-6">
+                <!-- Instagram Link -->
+                <a href="https://www.instagram.com/ffm_tournaments2025" target="_blank" class="text-gray-400 hover:text-white transition duration-300">
+                     <svg class="w-10 h-10" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+                <!-- Add other social links here if needed -->
+            </div>
+            <p class="text-gray-500 text-sm">&copy; 2025 FFM TOURNAMENTS. All rights reserved. Not affiliated with Garena.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Simple scroll animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            revealElements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    el.classList.add('visible');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Trigger on load
+    </script>
+</body>
+</html>
